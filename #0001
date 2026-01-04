@@ -1,0 +1,66 @@
+import string
+
+def open_file_safe(file_name, mode):
+    """Функція для безпечного відкриття файлу з обробкою помилок."""
+    try:
+        file = open(file_name, mode)
+        return file
+    except IOError:
+        print(f"Помилка: Не вдалося відкрити файл {file_name}")
+        return None
+
+def main():
+    print("--- Лабораторна робота: Робота з файлами ---")
+    
+    file1_name = "TF13_1.txt"
+    file2_name = "TF13_2.txt"
+    
+    # 1. Створення файлу TF13_1 із текстом (англійська мова для прикладу)
+    f1_write = open_file_safe(file1_name, "w")
+    if f1_write:
+        text_content = "Apple orange banana. Elephant usage, item! Year under, sky."
+        f1_write.write(text_content)
+        print(f"Файл {file1_name} успішно створено.")
+        print(f"Вміст: {text_content}")
+        f1_write.close()
+    
+    # 2. Читання TF13_1 та пошук слів на голосну літеру
+    f1_read = open_file_safe(file1_name, "r")
+    f2_write = open_file_safe(file2_name, "w")
+    
+    # Голосні літери (англійські)
+    vowels = "aeiouyAEIOUY"
+    
+    if f1_read and f2_write:
+        content = f1_read.read()
+        
+        # Прибираємо пунктуацію, щоб вона не заважала (замінюємо на пробіли)
+        for p in string.punctuation:
+            content = content.replace(p, " ")
+            
+        words = content.split()
+        count = 0
+        
+        for word in words:
+            # Перевіряємо першу літеру слова
+            if len(word) > 0 and word[0] in vowels:
+                f2_write.write(word + "\n")
+                count += 1
+        
+        print(f"Знайдено слів на голосну літеру: {count}. Записано у {file2_name}.")
+        
+        f1_read.close()
+        f2_write.close()
+
+    # 3. Виведення вмісту файлу TF13_2
+    print(f"\n--- Вміст файлу {file2_name} ---")
+    f2_read = open_file_safe(file2_name, "r")
+    if f2_read:
+        lines = f2_read.readlines()
+        for line in lines:
+            print(line.strip())
+        f2_read.close()
+
+# Запуск програми
+if __name__ == "__main__":
+    main()
